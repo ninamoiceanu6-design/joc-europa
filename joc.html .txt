@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Joc Europa</title>
+<style>
+  body { text-align: center; font-family: Arial; }
+  #harta { width: 600px; }
+</style>
+</head>
+
+<body>
+
+<h1>Găsește țara!</h1>
+<p id="cerinta"></p>
+
+<img id="harta" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Europe_blank_map.png/800px-Europe_blank_map.png" onclick="clickPeHarta(event)">
+
+<p id="rezultat"></p>
+
+<script>
+const tari = [
+  {nume: "România", x: 350, y: 250},
+  {nume: "Franța", x: 150, y: 250},
+  {nume: "Germania", x: 250, y: 200},
+  {nume: "Italia", x: 250, y: 350}
+];
+
+let taraCurenta;
+
+function alegeTara() {
+  taraCurenta = tari[Math.floor(Math.random() * tari.length)];
+  document.getElementById("cerinta").innerText = "Găsește: " + taraCurenta.nume;
+}
+
+function clickPeHarta(e) {
+  const rect = e.target.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const dist = Math.sqrt(
+    (x - taraCurenta.x) ** 2 +
+    (y - taraCurenta.y) ** 2
+  );
+
+  if (dist < 50) {
+    document.getElementById("rezultat").innerText = "Corect!";
+  } else {
+    document.getElementById("rezultat").innerText = 
+      "Greșit! Era aici: (" + taraCurenta.x + ", " + taraCurenta.y + ")";
+  }
+
+  setTimeout(alegeTara, 2000);
+}
+
+alegeTara();
+</script>
+
+</body>
+</html>
